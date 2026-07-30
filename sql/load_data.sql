@@ -1,0 +1,3 @@
+\copy clients(client_id, first_issue_date, first_redeem_date, age, gender) FROM 'data/clients.csv' WITH (FORMAT csv, HEADER true)
+\copy uplift_train(client_id, treatment_flg, target) FROM 'data/uplift_train.csv' WITH (FORMAT csv, HEADER true)
+\copy purchases(client_id, transaction_id, transaction_datetime, regular_points_received, express_points_received, regular_points_spent, express_points_spent, purchase_sum, store_id, product_id, product_quantity, trn_sum_from_iss, trn_sum_from_red) FROM 'data/purchases.csv' WITH (FORMAT csv, HEADER true)
