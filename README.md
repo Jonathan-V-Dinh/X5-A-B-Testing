@@ -33,7 +33,7 @@ Unit = individual client (`client_id`). Entry into the experiment doesn't requir
 ### Which Statistical Test?
 
 - **Primary:** Two-proportion z-test on purchase rate (binary outcome, two independent groups), α = 0.05, two-tailed.
-- **Secondary:** Welch's t-test on mean revenue per client (continuous outcome), computed across the full population in each group.
+- **Secondary:** Welch's t-test on mean revenue per client (continuous outcome), computed across the full population in each group. 
 
 Both are pre-specified before running any analysis (Looking through data). Primary decides "did it work," secondary adds "did it matter financially."
 
@@ -45,3 +45,5 @@ Sample size was already fixed before I received the data, so this wasn't used to
 note about unknown being the most common in gender
 
 The experiment includes ~50% of the total client base (200,039 of 400,162). Whether this subset was randomly sampled from the full population, and thus generalizable, or selected on some other criteria, is not confirmed from available documentation.
+
+Add note about SRM results

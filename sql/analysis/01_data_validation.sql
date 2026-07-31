@@ -1,4 +1,4 @@
--- SRM check: raw treatment/control counts, chi-square test run in Python
+-- SRM check: raw treatment/control counts
 SELECT
     treatment_flg,
     count(*) AS n,
@@ -6,6 +6,8 @@ SELECT
 FROM uplift_train
 GROUP BY treatment_flg;
 -- ~50.02% in control and ~49.98% in the treatment, basically equal
+-- chi-square test run in Python with these raw results
+
 SELECT
     count(*) FILTER (WHERE client_id IS NULL) AS null_client_id,
     count(*) FILTER (WHERE age IS NULL) AS null_age,
