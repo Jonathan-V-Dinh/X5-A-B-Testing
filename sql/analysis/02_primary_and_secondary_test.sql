@@ -31,7 +31,7 @@ GROUP BY u.treatment_flg;
 -- The Control group's members spend an average of 8,569.27 Russian Rubles
 -- The Treatment group's members spend an average of 8625.65 Russian Rubles
 
-
+-- Individual Revenue Data for Welch's T test
 WITH txn_level AS (
     SELECT DISTINCT ON (transaction_id)
         transaction_id, client_id, purchase_sum
