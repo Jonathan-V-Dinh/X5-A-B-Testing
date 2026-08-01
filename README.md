@@ -1,4 +1,4 @@
-# X5 Retail Hero - SMS Campaign A/B Test Analysis
+# X5 SMS A/B Test Analysis
 
  <img src="images/x5_logo.png" width="200">
 
@@ -9,11 +9,11 @@ This project analyzes this real, randomized experiment to answer:
 **Did the SMS campaign cause a statistically and practically significant increase in purchase rate, and is the incremental revenue worth the cost of sending SMS messages at scale?**
 
 ## Brief Summary
-The SMS campaign caused a **statistically significant 3.32% increase in purchase rate** (60.33% to 63.65%, p < 0.0001), though it did **not** significantly change average revenue per client.
+The SMS campaign caused a **statistically significant 3.32 percentage point increase in purchase rate** (60.33% to 63.65%, p < 0.0001), though it did **not** significantly change average revenue per client.
 
-Using a conservative Russian domestic SMS rate (₽5/message), the campaign generated an estimated **₽4.48M in net incremental revenue overall** (~10x return on spend). But this aggregate number understates how much better the campaign performs when targeted at older customers specifically.
+Using a conservative Russian domestic SMS rate estimate (₽5/message), the campaign generated an estimated **₽4.48M in net incremental revenue overall** (~10x return on spend). But this aggregate number understates how much better the campaign performs when targeted at older customers specifically.
  
-**By segment:** the increase was statistically significant across every age group tested except 18-24 year olds. Effect size and ROI both increased with age: **Aged 65+ customers showed the largest conversion increase (+5.9%) and the highest returns (17.83x ROI)**, followed by 50-64 (+4.25%, 12.90x ROI).
+**By segment:** the increase was statistically significant across every age group tested except 18-24 year olds. Effect size and ROI both increased with age: **Aged 65+ customers showed the largest conversion increase (+5.9 percentage points) and the highest returns (17.83x ROI)**, followed by 50-64 (+4.25%, 12.90x ROI).
  
 **Recommendation:** Prioritize SMS spend toward customers aged 35+, where the effect is both stronger and more reliably profitable, rather than sending the SMS to the entire customer base.
 
@@ -65,7 +65,7 @@ Before trusting any comparison between groups, the split itself was validated us
  
 **z = 15.31, p < 0.0001** — reject H₀. 
 
-Absolute Effect Size: **3.32 percent increase** 
+Absolute Effect Size: **3.32 percentage point increase** 
 Relative Effect Size : **5.51%**.
 95% CI: [2.90, 3.75]
  
@@ -77,7 +77,7 @@ The SMS caused a statistically significant increase in purchase rate.
  
 **t = 1.41, p = 0.158** fail to reject H₀. No statistically significant difference in average revenue per client.
  
-**Why this doesn't contradict the primary result** The ~3,276 incremental purchasers in the treatment group spent far less on average (~₽1,519 / ~$19) than a typical purchaser (~₽14,205 / ~$178). Makes me believe this SMS just pushes some "On the fence" customers to make small minor purchases. And when you average this small increase from 3,276 additional purchasers across a 100,000 person experiment, the results will be incredbily diluted and not big enough to yield a significant result. Because of this I wanted to see if this change was more severe within age groups and gender.
+**Why this doesn't contradict the primary result** The ~3,276 incremental purchasers in the treatment group spent far less on average (~₽1,519 / ~$19) than a typical purchaser (~₽14,205 / ~$178). Makes me believe this SMS just pushes some "On the fence" customers to make small minor purchases. And when you average this small increase from 3,276 additional purchasers across a 100,000 person experiment, the results will be incredibly diluted and not big enough to yield a significant result. Because of this I wanted to see if this change was more severe within age groups and gender.
  
 *(Using ~80 RUB/USD as an approximate conversion rate)*
  
@@ -85,9 +85,9 @@ The SMS caused a statistically significant increase in purchase rate.
  
 Conversion rate was re-tested within age and gender subgroups, with a Bonferroni correction applied (adjusted α = 0.00625) for the number of comparisons (8 total). Groups are 18-24, 25-34, 35-49, 50-64, 65+, Male, Female, Unknown.
  
-**Result:** the SMS's effect was statistically significant in **every segment except 18-24 year olds** (p = 0.19). Effect size generally increased with age. The aged 65+ group showed both the largest z-statistic (10.78) and the largest raw conversion increase (+5.9%). Females showed a larger raw increase (+4.0%) than Males (+2.9%) or unknown genders (+2.9%), though all three were statistically significant.
+**Result:** the SMS's effect was statistically significant in **every segment except 18-24 year olds** (p = 0.19). Effect size generally increased with age. The aged 65+ group showed both the largest z-statistic (10.78) and the largest raw conversion increase (+5.9 percentage points). Females showed a larger raw increase (+4.0 percentage points) than Males (+2.9 percentage points) or unknown genders (+2.9 percentage points), though all three were statistically significant.
  
-The 18-24 group also had the smallest sample size of any age bucket (~6,800), so the lack of significance may partially reflect reduced statistical power rather than the true abscence of an effect.
+The 18-24 group also had the smallest sample size of any age bucket (~6,800), so the lack of significance may partially reflect reduced statistical power rather than a true absence of an effect.
  
 ## Business Recommendation
  
@@ -127,17 +127,18 @@ Note: This reflects incremental *revenue*, not profit. True profit would depend 
 | U | 2.90 | 1,342.6 | ₽2,039,342.57 | ₽231,725 | ₽1,807,617.57 | 8.80x |
  
 ### Recommendation
-Continue or expand the SMS campaign. The conversion increase is large, highly significant, and holds across nearly every customer segment. Even with an extremely conservative SMS cost estimate, the SMS always has a significant ROI. However if the company is struggling on funds, I would reccomend targeting older female customers first, then working down in age as needed.
+Continue or expand the SMS campaign. The conversion increase is large, highly significant, and holds across nearly every customer segment. Even with an extremely conservative SMS cost estimate, the SMS always has a significant ROI. However if the company is struggling on funds, I would recommend targeting older customers first, then working down in age as needed.
  
-Two considerations for a future testing
-1. **The 18-24 segment** did not show a significant conversion increase, but it had a relatively small sample size. Would worth to test this specific age group again with a larger sample.
-2. **This is a revenue based, not profit based, recommendation**: a full margin analysis would signifcantly increase the accuracy of predicting the actual financial gain.
+Two considerations for future testing
+1. **The 18-24 segment** did not show a significant conversion increase, but it had a relatively small sample size. Would be worth to test this specific age group again with a larger sample.
+2. **This is a revenue based, not profit based, recommendation**: a full margin analysis would significantly increase the accuracy of predicting the actual financial gain.
  
 ## Limitations
-- No guardrail metric available in this dataset, If I made the experiement I would track these to ensure other import metrics don't drop
+- No guardrail metric available in this dataset, If I made the experiment I would track these to ensure other import metrics don't drop
 - No A/A test data available to validate the randomization mechanism beyond the SRM check.
 - SMS cost and RUB/USD conversion are estimates based on general market prices, I don't know their exact costs
 - ROI reflects incremental gross revenue, not profit
+- Unknown was the largest group in the Gender Category.
 
 
 ## Tech Stack
