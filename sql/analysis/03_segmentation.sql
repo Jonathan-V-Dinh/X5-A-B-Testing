@@ -45,3 +45,4 @@ ORDER BY c.gender, u.treatment_flg;
 -- all three gender groups show a positive increase in conversion, with females 
 -- showing the largest gap (+4.0%) compared to males (+2.9%) and unknown 
 -- (+2.9%). Will do signifigance testing on both segments before making any conclusions
+

@@ -3,7 +3,7 @@
 ## Business Question
 X5 Retail Group ran a promotional SMS campaign, splitting customers into a group that received a marketing SMS (treatment) and a group that didn't (control), then tracked whether each customer made a purchase afterward.
  
-This project analyzes this real, already randomized experiment to answer:
+This project analyzes this real, randomized experiment to answer:
 **Did the SMS campaign cause a statistically and practically significant increase in purchase rate, and is the incremental revenue worth the cost of sending SMS messages at scale?**
  
 ## Dataset
