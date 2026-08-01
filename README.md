@@ -42,6 +42,8 @@ Both are pre-specified before running any analysis (Looking through data). Prima
 Sample size was already fixed before I received the data, so this wasn't used to design the test. Instead, the observed effect size will be compared directly against the ROI "break even point" to judge whether the effect found is large enough to be worth the cost of implementation.
 
 
+
+
 note about unknown being the most common in gender
 
 The experiment includes ~50% of the total client base (200,039 of 400,162). Whether this subset was randomly sampled from the full population, and thus generalizable, or selected on some other criteria, is not confirmed from available documentation.
@@ -49,3 +51,5 @@ The experiment includes ~50% of the total client base (200,039 of 400,162). Whet
 Add note about SRM results
 
 add in that the data was in fact randomized experiement of loyalty members.
+
+add notes about the segmentation
