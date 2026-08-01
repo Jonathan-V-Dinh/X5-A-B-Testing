@@ -1,5 +1,7 @@
 # X5 Retail Hero - SMS Campaign A/B Test Analysis
- 
+
+ <img src="images/x5_logo.png" width="200">
+
 ## Business Question
 X5 Retail Group ran a promotional SMS campaign, splitting customers into a group that received a marketing SMS (treatment) and a group that didn't (control), then tracked whether each customer made a purchase afterward.
  
@@ -37,7 +39,7 @@ Yes, every SMS message a company sends has a small price, but sending out messag
 - **Secondary:** Revenue per client *(available in this dataset)*; Average cart size, Time to purchase after SMS *(not available, I would add these if I had access to actually planning the experiment)*
 - **Guardrail:** Refund rate, Unsubscribe rate, Complaint rate, App/loyalty churn *(none available in this dataset, these are what I'd track in a live deployment, called out here rather than skipped)*
  
-### Unit of Ranomization
+### Unit of Randomization
 Unit = individual client. Entry into the experiment doesn't require reaching some intermediate step (where dilution is a risk). The SMS is sent directly to the client, so every assigned client is immediately counted in the experiment.
 
 ### Which Statistical Test?
@@ -65,7 +67,7 @@ Before trusting any comparison between groups, the split itself was validated us
 
 Absolute Effect Size: **3.32 percent increase** 
 Relative Effect Size : **5.51%**.
-(95% CI: [2.90, 3.75])
+95% CI: [2.90, 3.75]
  
 The SMS caused a statistically significant increase in purchase rate.
  
@@ -73,7 +75,7 @@ The SMS caused a statistically significant increase in purchase rate.
  
 **Test:** Welch's t-test (unequal variance assumed), α = 0.05
  
-**t = 1.41, p = 0.158** — fail to reject H₀. No statistically significant difference in average revenue per client.
+**t = 1.41, p = 0.158** fail to reject H₀. No statistically significant difference in average revenue per client.
  
 **Why this doesn't contradict the primary result** The ~3,276 incremental purchasers in the treatment group spent far less on average (~₽1,519 / ~$19) than a typical purchaser (~₽14,205 / ~$178). Makes me believe this SMS just pushes some "On the fence" customers to make small minor purchases. And when you average this small increase from 3,276 additional purchasers across a 100,000 person experiment, the results will be incredbily diluted and not big enough to yield a significant result. Because of this I wanted to see if this change was more severe within age groups and gender.
  
@@ -81,7 +83,7 @@ The SMS caused a statistically significant increase in purchase rate.
  
 ### Segmentation
  
-Conversion rate was re-tested within age and gender subgroups, with a Bonferroni correction applied (adjusted α ≈ 0.00625) for the number of comparisons (8 total). Groups are 18-24, 25-34, 35-49, 50-64, 65+, Male, Female, Unknown.
+Conversion rate was re-tested within age and gender subgroups, with a Bonferroni correction applied (adjusted α = 0.00625) for the number of comparisons (8 total). Groups are 18-24, 25-34, 35-49, 50-64, 65+, Male, Female, Unknown.
  
 **Result:** the SMS's effect was statistically significant in **every segment except 18-24 year olds** (p = 0.19). Effect size generally increased with age. The aged 65+ group showed both the largest z-statistic (10.78) and the largest raw conversion increase (+5.9%). Females showed a larger raw increase (+4.0%) than Males (+2.9%) or unknown genders (+2.9%), though all three were statistically significant.
  
@@ -103,7 +105,7 @@ The 18-24 group also had the smallest sample size of any age bucket (~6,800), so
  
 Note: This reflects incremental *revenue*, not profit. True profit would depend on other costs.
  
-### Sensitivity
+### Different SMS price estimates
  
 | Cost per SMS | Net ROI | ROI Ratio |
 |---|---|---|
@@ -111,18 +113,27 @@ Note: This reflects incremental *revenue*, not profit. True profit would depend 
 | ₽5.00 | ₽4,476,861.40 | 9.96x |
 | ₽10.00 | ₽3,976,956.40 | 4.98x |
  
-**Break-even cost per SMS:** ~₽49.78 — roughly 10x above realistic market pricing, indicating the recommendation is robust to reasonable variation in cost assumptions.
+
+### ROI by Segment
+| Segment | Increase in Purchase Rate (%) | Incremental Purchasers | Incremental Revenue | SMS Cost | Net ROI | ROI Ratio |
+|---|---|---|---|---|---|---|
+| 18-24 | 1.10 | 75.1 | ₽114,032.22 | ₽34,025 | ₽80,007.22 | 3.35x |
+| 25-34 | 1.58 | 299.6 | ₽455,163.16 | ₽94,545 | ₽360,618.16 | 4.81x |
+| 35-49 | 2.77 | 839.6 | ₽1,275,372.52 | ₽151,370 | ₽1,124,002.52 | 8.43x |
+| 50-64 | 4.25 | 1,163.4 | ₽1,767,196.88 | ₽136,980 | ₽1,630,216.88 | 12.90x |
+| 65+ | 5.87 | 875.4 | ₽1,329,768.34 | ₽74,565 | ₽1,255,203.34 | 17.83x |
+| F | 4.03 | 1,485.8 | ₽2,256,966.91 | ₽184,555 | ₽2,072,411.91 | 12.23x |
+| M | 2.93 | 490.0 | ₽744,333.89 | ₽83,625 | ₽660,708.89 | 8.90x |
+| U | 2.90 | 1,342.6 | ₽2,039,342.57 | ₽231,725 | ₽1,807,617.57 | 8.80x |
  
 ### Recommendation
+Continue or expand the SMS campaign. The conversion increase is large, highly significant, and holds across nearly every customer segment. Even with an extremely conservative SMS cost estimate, the SMS always has a significant ROI. However if the company is struggling on funds, I would reccomend targeting older female customers first, then working down in age as needed.
  
-Continue or expand the SMS campaign. The conversion lift is large, highly significant, and holds across nearly every customer segment. Even under a conservative gross-revenue framing (not accounting for margin/COGS), the campaign comfortably pays for itself with a wide safety margin.
- 
-Two considerations for a future iteration:
-1. **The 18-24 segment** did not show a significant conversion effect, and segment-level revenue was directionally negative for both 18-24 and 25-34 — worth testing with a larger sample or excluding from initial rollout before assuming these groups are worth targeting.
-2. **This is a revenue based, not profit based, recommendation** — a full margin analysis would sharpen the true financial return.
+Two considerations for a future testing
+1. **The 18-24 segment** did not show a significant conversion increase, but it had a relatively small sample size. Would worth to test this specific age group again with a larger sample.
+2. **This is a revenue based, not profit based, recommendation**: a full margin analysis would signifcantly increase the accuracy of predicting the actual financial gain.
  
 ## Limitations
- 
 - No guardrail metric available in this dataset, If I made the experiement I would track these to ensure other import metrics don't drop
 - No A/A test data available to validate the randomization mechanism beyond the SRM check.
 - SMS cost and RUB/USD conversion are estimates based on general market prices, I don't know their exact costs
@@ -134,4 +145,4 @@ Two considerations for a future iteration:
 - Python (pandas, scipy, statsmodels) for statistical testing
 - Data sourced from the X5 RetailHero Kaggle dataset
 
-# Small Note: purchases.csv was excluded from git because it's too large
+### Small Note: purchases.csv was excluded from git because it's too large
