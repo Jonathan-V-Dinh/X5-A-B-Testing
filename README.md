@@ -30,8 +30,8 @@ Yes, every SMS message a company sends has a small price, but sending out messag
  
 ### Hypothesis
  
-- **H₀:** The SMS does not affect purchase rate.
-- **H₁:** The SMS changes purchase rate.
+- **H₀:** The SMS does not affect purchase rate
+- **H₁:** The SMS changes purchase rate
 
 ### Metrics
 
